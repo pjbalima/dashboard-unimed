@@ -131,11 +131,13 @@ st.sidebar.header("🔍 Filtros")
 unidades_sel = st.sidebar.multiselect("Unidade (Aba)", options=sorted(df["Unidade"].unique()), default=sorted(df["Unidade"].unique()))
 produtos_sel = st.sidebar.multiselect("Produto", options=sorted(df["Produto"].unique()), default=sorted(df["Produto"].unique()))
 responsaveis_sel = st.sidebar.multiselect("Responsável", options=sorted(df["Responsável"].unique()), default=sorted(df["Responsável"].unique()))
+status_sel = st.sidebar.multiselect("Status", options=sorted(df["Status"].unique()), default=sorted(df["Status"].unique()))
 
 df_filtrado = df[
     (df["Unidade"].isin(unidades_sel)) &
     (df["Produto"].isin(produtos_sel)) &
-    (df["Responsável"].isin(responsaveis_sel))
+    (df["Responsável"].isin(responsaveis_sel)) &
+    (df["Status"].isin(status_sel))
 ]
 
 if df_filtrado.empty:
